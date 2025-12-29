@@ -1,0 +1,44 @@
+<div class="container">
+
+    <h1>Register</h1>
+
+    <form #regForm="ngForm" (ngSubmit)="registerUser(regForm)">
+        <label for="username">Fullname:</label>
+        <input id="username" name="username" [(ngModel)]="userdata.name"  required>
+
+        <label for="email">Email:</label>
+        <input id="email" name="email" [(ngModel)]="userdata.email" (ngModelChange)="checkEmail($event)" required>
+        <small *ngIf="emailExists" class="error">Email already exists</small>
+
+        <label for="phone">Phone Number:</label>
+        <input id="phone" name="phone" [(ngModel)]="userdata.phone" (ngModelChange)="checkPhone($event)"  required>
+        <small *ngIf="phoneExists" class="error">Phone already exists</small>
+
+        <label for="password">Password:</label>
+        <div class="password-wrapper">
+            <input id="password" name="password" [(ngModel)]="userdata.password"
+                [type]="showPassword ? 'text' : 'password'" required>
+            <button type="button" (click)="togglePassword()" class="show-hide-btn">
+                {{ showPassword ? 'hide' : 'show' }}
+            </button>
+        </div>
+
+        <label for="confirm-password">Confirm Password:</label>
+        <div class="password-wrapper">
+            <input id="confirm-password" name="confirm-pass" [(ngModel)]="userdata.confirm_pass"
+                [type]="showConfirmPassword ? 'text' : 'password'" required>
+            <button type="button" (click)="toggleConfirmPassword()" class="show-hide-btn">
+                {{ showConfirmPassword ? 'hide ' : 'show' }}
+            </button>
+        </div>
+
+
+        <button type="submit" [disabled]="emailExists || phoneExists || regForm.invalid" >Register</button>
+    </form>
+
+    <p>Already have an account?</p>
+    <div class="btn-row">
+        <button class="secondary-btn" (click)="goToLogin()">Login Here</button>
+        <button class="secondary-btn" (click)="goToFirstpage()">Back to Home Page</button>
+    </div>
+</div>

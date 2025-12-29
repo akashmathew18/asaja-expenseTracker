@@ -1,0 +1,408 @@
+/* ============================================
+   MANAGE USERS PAGE STYLES
+   ============================================ */
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: linear-gradient(to bottom, #f8f9fa 0%, #e9ecef 100%);
+    color: #1a1a1a;
+    line-height: 1.6;
+}
+
+/* ============================================
+   CONTAINER & LAYOUT
+   ============================================ */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    /* For absolute positioning of button */
+}
+
+/* ============================================
+   PAGE HEADER
+   ============================================ */
+.container h2 {
+    font-size: 2rem;
+    color: #2d3748;
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+    text-align: center;
+    padding-right: 200px;
+    /* Space for button on the right */
+}
+
+/* ============================================
+   DELETED USERS BUTTON (TOP RIGHT)
+   ============================================ */
+.admin-report-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.25);
+
+    /* Position at top right */
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+.admin-report-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.35);
+}
+
+.admin-report-btn:active {
+    transform: translateY(0);
+}
+
+/* ============================================
+   CONTROLS CONTAINER
+   ============================================ */
+.controls-container {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    margin-bottom: 20px;
+}
+
+/* ============================================
+   TABLE WRAPPER & SCROLL
+   ============================================ */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+/* ============================================
+   TABLE BASE STYLES
+   ============================================ */
+.table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #ffffff;
+    border-radius: 0;
+}
+
+/* ============================================
+   TABLE HEADER
+   ============================================ */
+.table thead {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.table thead tr th {
+    padding: 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #ffffff;
+    text-align: left;
+    border: none;
+    white-space: nowrap;
+}
+
+/* Header borders for table-bordered class */
+.table-bordered thead tr th {
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.table-bordered thead tr th:last-child {
+    border-right: none;
+}
+
+/* ============================================
+   TABLE BODY
+   ============================================ */
+.table tbody tr {
+    transition: all 0.2s ease;
+    border-bottom: 1px solid #e2e8f0;
+    background: #ffffff;
+}
+
+.table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.table tbody tr:hover {
+    background-color: #f7fafc;
+}
+
+.table tbody tr td {
+    padding: 12px 14px;
+    font-size: 0.9rem;
+    color: #2d3748;
+    border: none;
+    vertical-align: middle;
+}
+
+/* Body borders for table-bordered class */
+.table-bordered tbody tr td {
+    border-right: 1px solid #e2e8f0;
+}
+
+.table-bordered tbody tr td:last-child {
+    border-right: none;
+}
+
+/* ============================================
+   EDIT INPUT FIELDS
+   ============================================ */
+.edit-input {
+    width: 100%;
+    padding: 6px 10px;
+    border: 2px solid #667eea;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    background: #f0f4ff;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.edit-input:focus {
+    outline: none;
+    border-color: #5a67d8;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* ============================================
+   USERTYPE BADGE
+   ============================================ */
+.usertype-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    background: #e0e7ff;
+    color: #4c51bf;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* ============================================
+   ACTION BUTTONS CONTAINER
+   ============================================ */
+td:last-child {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* ============================================
+   ACTION BUTTONS BASE
+   ============================================ */
+.action-btn {
+    padding: 6px 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.action-btn:active {
+    transform: translateY(0);
+}
+
+/* ============================================
+   EDIT BUTTON
+   ============================================ */
+.edit-btn {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(59, 130, 246, 0.3);
+}
+
+.edit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(59, 130, 246, 0.4);
+}
+
+/* ============================================
+   SAVE BUTTON
+   ============================================ */
+.save-btn {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3);
+}
+
+.save-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(16, 185, 129, 0.4);
+}
+
+/* ============================================
+   CANCEL BUTTON
+   ============================================ */
+.cancel-btn {
+    background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(107, 114, 128, 0.3);
+}
+
+.cancel-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(107, 114, 128, 0.4);
+}
+
+/* ============================================
+   DELETE BUTTON
+   ============================================ */
+.delete-btn {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(239, 68, 68, 0.3);
+}
+
+.delete-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(239, 68, 68, 0.4);
+}
+
+/* Disabled state */
+.delete-btn:disabled {
+    background: linear-gradient(135deg, #d1d5db 0%, #9ca3af 100%);
+    cursor: not-allowed;
+    opacity: 0.5;
+    box-shadow: none;
+    transform: none;
+}
+
+.delete-btn:disabled:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+/* ============================================
+   ADMIN LABEL (READ ONLY)
+   ============================================ */
+.admin-label {
+    display: inline-block;
+    padding: 6px 14px;
+    background: #f3f4f6;
+    color: #6b7280;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-style: italic;
+}
+
+/* ============================================
+   EMPTY STATE MESSAGE
+   ============================================ */
+.text-muted {
+    text-align: center;
+    font-size: 1rem;
+    color: #718096;
+    padding: 40px 20px;
+    background: transparent;
+}
+
+
+/* ============================================
+   RESPONSIVE DESIGN - TABLET
+   ============================================ */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+
+    .container h2 {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+        padding-right: 0;
+        /* Remove padding on smaller screens */
+        text-align: left;
+        /* Left align on mobile */
+        margin-top: 50px;
+        /* Space for button above */
+    }
+
+    /* Button stays top right but smaller */
+    .admin-report-btn {
+        padding: 8px 16px;
+        font-size: 0.85rem;
+        top: 15px;
+        right: 15px;
+    }
+
+    .controls-container {
+        padding: 15px;
+    }
+
+    .table {
+        min-width: 900px;
+        /* Horizontal scroll on small screens */
+    }
+
+    .table thead tr th,
+    .table tbody tr td {
+        padding: 10px 8px;
+        font-size: 0.8rem;
+    }
+
+    .action-btn {
+        padding: 5px 10px;
+        font-size: 0.75rem;
+    }
+
+    .edit-input {
+        padding: 5px 8px;
+        font-size: 0.8rem;
+    }
+
+    .usertype-badge {
+        font-size: 0.75rem;
+        padding: 3px 10px;
+    }
+
+    .admin-label {
+        font-size: 0.75rem;
+        padding: 5px 10px;
+    }
+}
+
+/* ============================================
+   RESPONSIVE DESIGN - MOBILE
+   ============================================ */
+@media (max-width: 480px) {
+    .container h2 {
+        font-size: 1.3rem;
+    }
+
+    .admin-report-btn {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+
+    .table {
+        min-width: 800px;
+    }
+
+    .action-btn {
+        padding: 4px 8px;
+        font-size: 0.7rem;
+    }
+}

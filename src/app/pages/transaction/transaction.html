@@ -1,0 +1,142 @@
+<div *ngIf="usertype === 'user'">
+
+    <!-- ERROR DIALOG -->
+    <div class="simple-dialog" *ngIf="showErrorDialog">
+        <div class="simple-dialog-box">
+            <h3>Missing Fields</h3>
+            <p>Please fill all required fields before saving.</p>
+            <button class="simple-dialog-btn" (click)="closeErrorDialog()">OK</button>
+        </div>
+    </div>
+
+    <!-- SUCCESS DIALOG -->
+    <div class="success-dialog" *ngIf="showSuccessDialog">
+        <div class="success-dialog-box">
+            <i class="fa-solid fa-circle-check success-icon"></i>
+            <h3>Success</h3>
+            <p>Your transaction has been saved successfully.</p>
+
+            <div class="success-actions">
+                <button class="success-btn success-primary" (click)="addAnother()">Add Another</button>
+                <button class="success-btn success-secondary" (click)="goHome()">Go to Home</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FORM -->
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-7">
+
+                <form class="border p-4 rounded shadow-sm bg-white">
+
+                    <h4 class="mb-3">Add Transaction</h4>
+
+                    <div class="mb-3">
+                        <label class="form-label">Amount</label>
+                        <input type="number" class="form-control" [(ngModel)]="transaction.amount" name="amount"
+                            required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Payment Type</label>
+                        <select class="form-select" [(ngModel)]="transaction.type" name="type" required>
+                            <option value="">Select type</option>
+                            <option value="DEBIT">Expense</option>
+                            <option value="CREDIT">Income</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Payment Mode</label>
+                        <select class="form-select" [(ngModel)]="transaction.mode" name="mode" required>
+                            <option value="">Select mode</option>
+                            <option value="CASH">Cash</option>
+                            <option value="CARD">Card</option>
+                            <option value="UPI">UPI</option>
+                            <option value="BANK TRANSFER">Bank Transfer</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Category</label>
+                        <select class="form-select" [(ngModel)]="transaction.category" name="category" required>
+                            <option value="">Select category</option>
+
+                            <!-- Dynamically populated -->
+                            <option *ngFor="let c of categories" [value]="c">
+                                {{ c }}
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" rows="3" [(ngModel)]="transaction.description"
+                            name="description"></textarea>
+                    </div>
+
+                    <button (click)="savetransaction()" class="btn btn-primary w-100">Save Transaction</button>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ADMIN VIEW -->
+
+<div *ngIf="usertype === 'admin'" class="container mt-4">
+
+    <h3>Manage Categories</h3>
+
+    <div class="row">
+
+        <!-- ADD FORM -->
+        <div class="col-md-4">
+            <input type="text" class="form-control" [(ngModel)]="newCategory" placeholder="Enter category">
+
+            <button class="btn btn-primary w-100 mt-2" (click)="addCategory()">
+                Add Category
+            </button>
+        </div>
+
+        <!-- TABLE -->
+        <div class="col-md-8">
+
+            <table class="table table-bordered mt-2">
+                <thead>
+                    <tr>
+                        <th>Sl. No.</th>
+                        <th>Category ID </th>
+                        <th>Category Name</th>
+                        <th>Action</th>
+
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let c of adminCategories; index as i">
+                        <td>{{ i + 1 }}</td>
+                        <td>{{ c.category_id }}</td>
+                        <td>{{ c.category_name }}</td>
+                        <td>
+                            <button class="btn btn-danger btn-sm" (click)="deleteCategory(c.category_id)">
+                                DELETE</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p *ngIf="adminCategories.length === 0" class="text-muted">
+                No categories found.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+
+<app-footer></app-footer>

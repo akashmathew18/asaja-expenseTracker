@@ -1,0 +1,73 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<header class="header-container" [class.header-hidden]="isHeaderHidden">
+
+    <div class="logo">
+        <span class="logo-text" (click)="tabselectednow('home')">Expense Tracker</span>
+
+        <!-- ADMIN LABEL -->
+        <span *ngIf="usertype === 'admin'" class="admin-badge">
+            Admin Desk
+        </span>
+    </div>
+
+
+    <nav class="nav-links">
+
+        <span (click)="tabselectednow('home')">Home</span>
+
+        <span *ngIf="usertype !== 'admin'" (click)="tabselectednow('transaction')">Transaction</span>
+        <span *ngIf="usertype === 'admin'" (click)="tabselectednow('transaction')"> Category </span>
+
+        <span (click)="tabselectednow('reports')"> Reports</span>
+
+        <span *ngIf="usertype === 'admin'" (click)="tabselectednow('users')">Manage Users</span>
+
+        <span *ngIf="usertype !== 'admin'" (click)="tabselectednow('correction')"> Correction </span>
+
+        <span *ngIf="usertype !== 'admin'" (click)="tabselectednow('contact')"> <i class="fa-solid fa-address-book">
+            </i> </span>
+
+        <span (click)="tabselectednow('profile')"> <i class="fa-solid fa-user"> </i> </span>
+
+        <span (click)="tabselectednow('settings')"> <i class="fa-solid fa-gear"> </i> </span>
+
+    </nav>
+
+    <div class="user-section">
+        <button (click)="logout()">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+    </div>
+
+</header>
+
+<button class="header-toggle" [class.toggle-top]="isHeaderHidden" (click)="toggleHeader()"
+    title="{{ isHeaderHidden ? 'Show Header' : 'Hide Header' }}">
+    <span class="arrow">{{ isHeaderHidden ? '▼' : '▲' }}</span>
+</button>
+
+
+
+<div>
+
+    <div *ngIf="selectedtab === 'home'"> <app-home> </app-home> </div>
+
+    <div *ngIf="selectedtab === 'transaction'"> <app-transaction> </app-transaction> </div>
+
+    <div *ngIf="selectedtab === 'reports'"> <app-reports> </app-reports> </div>
+
+    <div *ngIf="selectedtab === 'users'"> <app-manage-users> </app-manage-users> </div>
+
+    <div *ngIf="selectedtab === 'correction'"> <app-correction> </app-correction> </div>
+
+    <div *ngIf="selectedtab === 'profile'"> <app-profile> </app-profile> </div>
+
+    <div *ngIf="selectedtab === 'contact'"> <app-contact> </app-contact> </div>
+
+    <div *ngIf="selectedtab === 'settings'"> <app-settings> </app-settings> </div>
+
+
+
+
+</div>

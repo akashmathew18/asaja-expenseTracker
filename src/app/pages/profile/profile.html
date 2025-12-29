@@ -1,0 +1,173 @@
+<!--VIEW PROFILE SECTION-->
+<div class="profile-container" *ngIf="edit===0">
+
+    <h2>User Profile</h2>
+
+    <button (click)="editProfile()">Edit Profile</button>
+
+    <div class="profile-section">
+        <div>
+            <h3>Basic Information </h3>
+
+        </div>
+
+        <div class="info-row">
+            <label>Name:</label>
+            <span>{{this.profile.name}}</span>
+        </div>
+
+        <div class="info-row">
+            <label>Email:</label>
+            <span>{{ profile.email }}</span>
+        </div>
+
+        <div class="info-row">
+            <label>Phone:</label>
+            <span>{{ profile.phone }}</span>
+        </div>
+    </div>
+
+
+    <div class="profile-section">
+        <h3>Address Details</h3>
+
+        <div class="info-row">
+            <label>Address Line 1:</label>
+            <span>{{ profile.address1 }}</span>
+        </div>
+
+        <div class="info-row">
+            <label>Address Line 2:</label>
+            <span>{{ profile.address2 }}</span>
+        </div>
+
+        <div class="info-row">
+            <label>City:</label>
+            <span>{{ profile.city }}</span>
+        </div>
+
+        <div class="info-row">
+            <label>State:</label>
+            <span>{{ profile.state }}</span>
+        </div>
+
+        <div class="info-row">
+            <label>Country:</label>
+            <span>{{ profile.country }}</span>
+        </div>
+
+        <div class="info-row">
+            <label>Pincode:</label>
+            <span>{{ profile.pincode }}</span>
+        </div>
+    </div>
+
+
+    <div class="profile-section">
+        <h3>Expense Preferences</h3>
+
+        <div class="info-row">
+            <label>Default Currency:</label>
+            <span>{{ profile.currency }}</span>
+        </div>
+
+        <div class="info-row">
+            <label>Monthly Budget Limit:</label>
+            <span>{{ profile.budget }}</span>
+        </div>
+
+        <div class="info-row">
+            <label>Preferred Categories:</label>
+            <span>{{ profile.categories }}</span>
+        </div>
+    </div>
+</div>
+
+
+<!--UPDATE PROFILE SECTION-->
+
+<div *ngIf="edit===1">
+    <div class=" edit-modal-content">
+        <h2>Edit Profile</h2>
+        <form (ngSubmit)="updateProfile()">
+            <div class="edit-form-row">
+                <label>Name:</label>
+                <input type="text" [(ngModel)]="profile.name" />
+            </div>
+            <div class="edit-form-row">
+                <label>Email:</label>
+                <input type="email" [(ngModel)]="profile.email" />
+            </div>
+            <div class="edit-form-row">
+                <label>Phone:</label>
+                <input type="text" [(ngModel)]="profile.phone" />
+            </div>
+            <div class="edit-form-row">
+                <label>Address Line 1:</label>
+                <input type="text" [(ngModel)]="profile.address_Line_1" />
+            </div>
+            <div class="edit-form-row">
+                <label>Address Line 2:</label>
+                <input type="text" [(ngModel)]="profile.address_Line_2" />
+            </div>
+            <div class="edit-form-row">
+                <label>City:</label>
+                <input type="text" [(ngModel)]="profile.city" />
+            </div>
+            <div class="edit-form-row">
+                <label>State:</label>
+                <input type="text" [(ngModel)]="profile.state" />
+
+
+            </div>
+            <div class="edit-form-row">
+                <label>Country:</label>
+                <input type="text" [(ngModel)]="profile.country" />
+            </div>
+            <div class="edit-form-row">
+                <label>Pincode:</label>
+                <input type="text" [(ngModel)]="profile.pincode" />
+            </div>
+            <div class="edit-form-row">
+                <label>Default Currency:</label>
+
+                <select [(ngModel)]="profile.defaultcurrency" name="currency">
+                    <option value="INR">INR ₹</option>
+                    <option value="USD">USD $</option>
+                    <option value="EUR">EUR €</option>
+                </select>
+            </div>
+
+            <div class="edit-form-row">
+                <label>Monthly Budget Limit:</label>
+                <input type="number" [(ngModel)]="profile.Monthly_budget_Limit" />
+            </div>
+            <div class="edit-form-row">
+                <label>Preferred Categories:</label>
+
+                <select [(ngModel)]="profile.Preferred_category" name="categories">
+                    <option value="Transport">Transport</option>
+                    <option value="Food">Food</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Misc Expense">Misc Expense</option>
+
+                    <!-- Income categories -->
+                    <option value="Salary">Salary</option>
+                    <option value="Pocket Money">Pocket Money</option>
+                    <option value="Misc Income">Misc Income</option>
+                </select>
+            </div>
+            <div class="edit-form-row">
+                <div>
+                    <button type="submit" class="save">Save Changes</button>
+                </div>
+
+            </div>
+        </form>
+
+
+    </div>
+</div>
+
+<app-footer></app-footer>

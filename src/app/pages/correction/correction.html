@@ -1,0 +1,80 @@
+<div class="container mt-4">
+    <h2>Transaction Reports</h2>
+
+    <div class="controls-container">
+
+        <div *ngIf="usertype === 'admin'" class="divider"></div>
+
+        <!-- Filters + Summary Row -->
+        <div class="filters-row">
+
+            <div class="filter-inputs">
+
+                <input type="text" placeholder="Search..." [(ngModel)]="searchText" (input)="applySearch()">
+
+
+                <!-- DATE RANGE ALWAYS VISIBLE -->
+                <div class="date-range">
+                    <label>Start:</label>
+                    <input type="date" [(ngModel)]="startDate" (change)="applyDateFilter()">
+
+                    <label>End:</label>
+                    <input type="date" [(ngModel)]="endDate" (change)="applyDateFilter()">
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="divider" *ngIf="filteredTransactions.length > 0"></div>
+
+        <!-- TRANSACTION TABLE -->
+        <div *ngIf="filteredTransactions.length > 0" class="table-wrapper">
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th> Sl. No </th>
+                        <th> User ID</th>
+                        <th> Name </th>
+                        <th> Amount </th>
+                        <th> Type </th>
+                        <th> Mode </th>
+                        <th> Category </th>
+                        <th> Description </th>
+                        <th> Date </th>
+                        <th> Action </th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let t of filteredTransactions; let i = index"
+                        [ngClass]="{ 'row-debit': t.type === 'DEBIT', 'row-credit': t.type === 'CREDIT' }">
+                        <td>{{ i + 1 }}</td>
+                        <td>{{ t.userid }}</td>
+                        <td>{{ t.name }}</td>
+                        <td>{{ t.amount }}</td>
+                        <td>{{ t.type }}</td>
+                        <td>{{ t.mode }}</td>
+                        <td>{{ t.category }}</td>
+                        <td>{{ t.description }}</td>
+                        <td>{{ t.date_time | date:'dd MMM yyyy' }}</td>
+                        <td>
+                            <button class="delete-btn" (click)="deleteTransaction(t)">
+                                {{ usertype === 'admin' ? 'Delete Permanently' : 'Delete' }}
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p *ngIf="filteredTransactions.length === 0" class="text-muted">
+            No transactions found.
+        </p>
+
+    </div>
+</div>
+
+<app-footer></app-footer>

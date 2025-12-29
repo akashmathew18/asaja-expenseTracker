@@ -1,0 +1,401 @@
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: linear-gradient(to bottom, #f8f9fa 0%, #e9ecef 100%);
+    color: #1a1a1a;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* Profile Container */
+.profile-container {
+    width: 90%;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    position: relative;
+}
+
+/* Main Heading & Edit Button Container */
+.profile-container>h2 {
+    text-align: center;
+    margin-bottom: 0;
+    padding: 40px 40px 30px;
+    font-size: 2.2rem;
+    color: #2d3748;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+    border-bottom: 2px solid #e2e8f0;
+    position: relative;
+}
+
+/* Edit Profile Button (Top Right) */
+.profile-container>button {
+    position: absolute;
+    top: 45px;
+    right: 40px;
+    padding: 10px 24px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 14px rgba(102, 126, 234, 0.3);
+    font-family: inherit;
+    z-index: 10;
+}
+
+.profile-container>button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.profile-container>button:active {
+    transform: translateY(0);
+}
+
+/* Profile Section */
+.profile-section {
+    margin-bottom: 0;
+    padding: 35px 40px;
+    border-bottom: 2px solid #f7fafc;
+}
+
+.profile-section:last-child {
+    border-bottom: none;
+}
+
+.profile-section h3 {
+    font-size: 1.4rem;
+    color: #2d3748;
+    font-weight: 700;
+    margin-bottom: 25px;
+    padding-bottom: 12px;
+    border-bottom: 3px solid #667eea;
+    display: inline-block;
+}
+
+/* Info Row */
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid #e2e8f0;
+    transition: background-color 0.2s ease;
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-row:hover {
+    background-color: #f7fafc;
+    padding-left: 12px;
+    padding-right: 12px;
+    margin-left: -12px;
+    margin-right: -12px;
+    border-radius: 8px;
+}
+
+.info-row label {
+    font-weight: 600;
+    color: #2d3748;
+    font-size: 0.95rem;
+    flex: 0 0 40%;
+}
+
+.info-row span {
+    color: #4a5568;
+    font-size: 1rem;
+    flex: 1;
+    text-align: right;
+    font-weight: 500;
+}
+
+/* Empty State */
+.info-row span:empty::after {
+    content: 'Not provided';
+    color: #a0aec0;
+    font-style: italic;
+    font-weight: 400;
+}
+
+/* Edit Modal Content */
+.edit-modal-content {
+    width: 90%;
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.edit-modal-content h2 {
+    font-size: 2rem;
+    color: #2d3748;
+    font-weight: 700;
+    margin-bottom: 30px;
+    text-align: center;
+    letter-spacing: -0.5px;
+}
+
+/* Edit Form Row */
+.edit-form-row {
+    margin-bottom: 24px;
+}
+
+.edit-form-row label {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 8px;
+}
+
+.edit-form-row input,
+.edit-form-row select,
+.edit-form-row textarea {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 1rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    background-color: #f7fafc;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: inherit;
+}
+
+.edit-form-row input:focus,
+.edit-form-row select:focus,
+.edit-form-row textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.edit-form-row input::placeholder {
+    color: #a0aec0;
+}
+
+/* Save Button */
+.edit-form-row button.save {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 14px rgba(102, 126, 234, 0.3);
+    margin-top: 10px;
+}
+
+.edit-form-row button.save:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.edit-form-row button.save:active {
+    transform: translateY(0);
+}
+
+/* Button Group (for Save and Cancel) */
+.edit-form-row>div {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.edit-form-row>div button {
+    flex: 1;
+    padding: 14px 16px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: inherit;
+}
+
+.edit-form-row>div button.save {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(102, 126, 234, 0.3);
+}
+
+.edit-form-row>div button.cancel {
+    background: #ffffff;
+    color: #667eea;
+    border: 2px solid #667eea;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.edit-form-row>div button.cancel:hover {
+    background: #f7fafc;
+    border-color: #5a67d8;
+    color: #5a67d8;
+}
+
+/* Modal Overlay (Optional - if you want a backdrop) */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.modal-overlay .edit-modal-content {
+    margin: 0;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .profile-container {
+        width: 95%;
+        margin: 20px auto;
+    }
+
+    .profile-container>h2 {
+        font-size: 1.8rem;
+        padding: 50px 25px 20px;
+    }
+
+    .profile-container>button {
+        top: 25px;
+        right: 20px;
+        padding: 8px 18px;
+        font-size: 0.9rem;
+    }
+
+    .profile-section {
+        padding: 25px 25px;
+    }
+
+    .profile-section h3 {
+        font-size: 1.2rem;
+    }
+
+    .info-row {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 14px 0;
+        gap: 6px;
+    }
+
+    .info-row label {
+        flex: none;
+        font-size: 0.9rem;
+    }
+
+    .info-row span {
+        text-align: left;
+        font-size: 0.95rem;
+    }
+
+    .edit-modal-content {
+        width: 95%;
+        padding: 30px 25px;
+    }
+
+    .edit-modal-content h2 {
+        font-size: 1.7rem;
+    }
+
+    .edit-form-row>div {
+        flex-direction: column;
+    }
+
+    .edit-form-row>div button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-container {
+        width: 100%;
+        border-radius: 0;
+        margin: 0;
+    }
+
+    .profile-container>h2 {
+        font-size: 1.6rem;
+        padding: 50px 20px 18px;
+    }
+
+    .profile-container>button {
+        top: 20px;
+        right: 15px;
+        padding: 7px 15px;
+        font-size: 0.85rem;
+    }
+
+    .profile-section {
+        padding: 20px;
+    }
+
+    .profile-section h3 {
+        font-size: 1.1rem;
+        margin-bottom: 18px;
+    }
+
+    .info-row {
+        padding: 12px 0;
+    }
+
+    .edit-modal-content {
+        width: 100%;
+        padding: 25px 20px;
+        border-radius: 0;
+    }
+
+    .edit-modal-content h2 {
+        font-size: 1.5rem;
+    }
+
+    .edit-form-row {
+        margin-bottom: 20px;
+    }
+
+    .edit-form-row input,
+    .edit-form-row select {
+        padding: 12px 14px;
+        font-size: 0.95rem;
+    }
+
+    .edit-form-row button {
+        padding: 12px 14px;
+        font-size: 1rem;
+    }
+}

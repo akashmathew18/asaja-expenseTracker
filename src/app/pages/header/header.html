@@ -1,0 +1,54 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<header class="header-container" [class.header-hidden]="isHeaderHidden">
+
+    <div class="logo">
+        <span class="logo-text" (click)="home()">Expense Tracker</span>
+
+        <!-- ADMIN LABEL -->
+        <span *ngIf="usertype === 'admin'" class="admin-badge">
+            Admin Desk
+        </span>
+    </div>
+
+
+    <nav class="nav-links">
+
+        <span (click)="home()">Home</span>
+        <span (click)="transaction()">Transaction</span>
+        <span (click)="reports()">Reports</span>
+
+        <span *ngIf="usertype === 'admin'" (click)="manageusers()">Manage Users</span>
+
+        <span *ngIf="usertype !== 'admin'" (click)="correction()"> Correction </span>
+
+        <span *ngIf="usertype !== 'admin'" (click)="contact()">
+            <i class="fa-solid fa-address-book"> </i>
+        </span>
+
+
+
+        <span (click)="profile()">
+            <i class="fa-solid fa-user"></i>
+        </span>
+
+        <span (click)="settings()">
+            <i class="fa-solid fa-gear"></i>
+        </span>
+
+
+
+    </nav>
+
+    <div class="user-section">
+        <button (click)="logout()">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+    </div>
+
+</header>
+
+<button class="header-toggle" [class.toggle-top]="isHeaderHidden" (click)="toggleHeader()"
+    title="{{ isHeaderHidden ? 'Show Header' : 'Hide Header' }}">
+    <span class="arrow">{{ isHeaderHidden ? '▼' : '▲' }}</span>
+</button>

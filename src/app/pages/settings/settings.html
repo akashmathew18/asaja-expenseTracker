@@ -1,0 +1,59 @@
+<div class="settings-container">
+    <h2>Settings</h2>
+
+
+
+    <!-- ================= SECURITY ================= -->
+    <section class="settings-section">
+        <h3>Security</h3>
+
+        <div class="setting-item">
+            <button (click)="togglePasswordForm()">Change Password</button>
+        </div>
+
+        <div *ngIf="showPasswordForm" class="password-box">
+            <input type="password" placeholder="Current password" [(ngModel)]="password.current">
+            <input type="password" placeholder="New password" [(ngModel)]="password.new">
+            <input type="password" placeholder="Confirm new password" [(ngModel)]="password.confirm">
+            <button (click)="changePassword()">Update Password</button>
+        </div>
+
+        <div *ngIf="usertype ==='user'" class="setting-item danger">
+            <button (click)="toggleDeleteInfo()">Delete Informations</button>
+        </div>
+
+        <div *ngIf="showDeleteOptions" class="delete-options">
+
+            <button class="sub-btn danger" (click)="deleteAccount()">
+                Delete My Account
+            </button>
+
+            <button class="sub-btn danger" (click)="deleteTransactions()">
+                Delete My Transactions
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- ================= DATA ================= -->
+    <section class="settings-section">
+        <h3>Data</h3>
+
+        <div class="setting-item">
+            <button (click)="exportData()">Export My Data</button>
+        </div>
+
+        <div class="setting-item">
+            <button (click)="resetSettings()">Reset App Settings</button>
+        </div>
+    </section>
+
+    <!-- ================= INFO ================= -->
+    <section class="settings-section">
+        <h3>About</h3>
+        <p>App Version: {{ appVersion }}</p>
+    </section>
+</div>
+
+<app-footer></app-footer>

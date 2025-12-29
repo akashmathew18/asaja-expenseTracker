@@ -1,0 +1,167 @@
+    <section class="welcome-section">
+        <div class="welcome-box">
+            <h1>Hi, {{ username }} <h3 *ngIf="usertype === 'admin'"> ({{ usertype }})</h3>
+            </h1>
+
+            <p *ngIf="usertype === 'admin'">
+                Here’s what’s happening in your system today.
+            </p>
+
+            <p *ngIf="usertype === 'user'">
+                You’re logged in. Use the navigation above to continue.
+            </p>
+        </div>
+    </section>
+
+    <!-- ================= ADMIN HOMEPAGE SETUP ================= -->
+    <section class="dashboard" *ngIf="usertype === 'admin'">
+
+        <div class="stats-grid">
+
+            <!-- USERS CARD -->
+            <div class="stat-card">
+                <h3>Total Users: {{ stats.totalUsers }}
+                </h3>
+
+
+                <div class="stat-sub">
+                    <span> Registered Today: </span>
+                    <strong>{{ stats.todayUsers }}</strong>
+                </div>
+
+                <div class="stat-sub">
+                    <span>Registered This Week: </span>
+                    <strong>{{ stats.weekUsers }}</strong>
+                </div>
+            </div>
+
+            <!-- FINANCIAL CARD -->
+            <div class="stat-card">
+                <h3>TRANSACTION REPORT (all users)</h3>
+
+
+                <div class="stat-sub">
+                    <span>Income: </span>
+                    <strong> ₹{{ financialSummary.income }}</strong>
+                </div>
+
+
+                <div class="stat-sub">
+                    <span>Expense: </span>
+                    <strong> ₹{{ financialSummary.expense }}</strong>
+                </div>
+            </div>
+
+            <!-- Top Category-->
+            <div class="stat-card">
+                <h3>Top Category</h3>
+
+                <div class="stat-main" *ngIf="topCategory">
+                    <span>{{ topCategory }}</span> <br> with
+                    <strong> {{topCategoryCount}} transactions</strong>
+                </div>
+
+                <span *ngIf="!topCategory" class="muted">
+                    No data available
+                </span>
+            </div>
+
+        </div>
+
+        <!-- RECENT USERS -->
+        <div class="recent-users">
+            <h2>Recent Registrations</h2>
+
+            <table *ngIf="recentUsers.length > 0">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Joined</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let u of recentUsers">
+                        <td>{{ u.name }}</td>
+                        <td>{{ u.email }}</td>
+                        <td>{{ u.created_at | date:'shortDate' }}</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p *ngIf="recentUsers.length === 0" class="muted">
+                No recent registrations.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- ================= USER HOMEPAGE SETUP ================= -->
+    <section class="user-info" *ngIf="usertype === 'user'">
+
+        <div class="container1">
+
+            <!-- FINANCIAL SNAPSHOT -->
+            <div class="user-stats">
+
+                <div class="stat-card">
+                    <h3>Balance</h3>
+                    <div class="stat-main">₹{{ userSummary.balance }}</div>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Income (This Month)</h3>
+                    <div class="stat-main">₹{{ userSummary.monthIncome }}</div>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Expense (This Month)</h3>
+                    <div class="stat-main">₹{{ userSummary.monthExpense }}</div>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Budget Left (For Expense ) </h3>
+                    <p>This is just a budget set to track the expense only. It does not have direct link with the actual
+                        income</p>
+                    <div class="stat-main">₹{{ userSummary.budgetLeft }}</div>
+                </div>
+            </div>
+
+            <!-- USER QUICK ACTIONS -->
+            <div class="quick-actions">
+                <button (click)="navigateTo('transaction')">Add Income</button>
+                <button (click)="navigateTo('transaction')">Add Expense</button>
+                <button (click)="navigateTo('reports')">View Reports</button>
+            </div>
+
+            <!-- RECENT TRANSACTIONS -->
+            <div class="recent-trans">
+                <h2>Recent Activity</h2>
+
+                <table *ngIf="recentTransactions.length > 0">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let t of recentTransactions">
+                            <td>{{ t.category }}</td>
+                            <td>₹{{ t.amount }}</td>
+                            <td>{{ t.date | date:'shortDate' }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p *ngIf="recentTransactions.length === 0" class="muted">
+                    No recent transactions.
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+
+    <app-footer></app-footer>

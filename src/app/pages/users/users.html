@@ -1,0 +1,93 @@
+<div class="container mt-4">
+    <h2>Manage Users</h2>
+
+    <!-- TOGGLE BUTTON -->
+    <button type="button" class="admin-report-btn" (click)="toggleView()">
+        {{ viewMode === 'ACTIVE' ? 'Show Deleted Users' : 'Back to Active Users' }}
+    </button>
+
+    <div class="controls-container">
+
+        <div *ngIf="users.length > 0; else noUsers" class="table-wrapper">
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>User ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>User Type</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let u of users; let i = index">
+                        <td>{{ i + 1 }}</td>
+                        <td>{{ u.userid }}</td>
+
+                        <!-- NAME -->
+                        <td>
+                            <input *ngIf="editUserId === u.userid && viewMode === 'ACTIVE'" [(ngModel)]="u.name"
+                                [ngModelOptions]="{standalone: true}" class="edit-input" />
+                            <span *ngIf="editUserId !== u.userid || viewMode === 'DELETED'">
+                                {{ u.name }}
+                            </span>
+                        </td>
+
+                        <!-- EMAIL -->
+                        <td>
+                            <input *ngIf="editUserId === u.userid && viewMode === 'ACTIVE'" [(ngModel)]="u.email"
+                                [ngModelOptions]="{standalone: true}" class="edit-input" />
+                            <span *ngIf="editUserId !== u.userid || viewMode === 'DELETED'">
+                                {{ u.email }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="usertype-badge">{{ u.usertype }}</span>
+                        </td>
+
+                        <td>
+                            <!-- ACTIVE USERS -->
+                            <ng-container *ngIf="viewMode === 'ACTIVE'">
+                                <button type="button" *ngIf="editUserId !== u.userid" class="action-btn edit-btn"
+                                    (click)="enableEdit(u.userid)">
+                                    Edit
+                                </button>
+
+                                <button type="button" *ngIf="editUserId === u.userid" class="action-btn save-btn"
+                                    (click)="updateUser(u)">
+                                    Save
+                                </button>
+
+                                <button type="button" *ngIf="editUserId === u.userid" class="action-btn cancel-btn"
+                                    (click)="cancelEdit()">
+                                    Cancel
+                                </button>
+
+                                <button type="button" class="action-btn delete-btn" [disabled]="editUserId === u.userid"
+                                    (click)="deleteUser(u.userid)">
+                                    Deactivate
+                                </button>
+                            </ng-container>
+
+                            <!-- DELETED USERS -->
+                            <button type="button" *ngIf="viewMode === 'DELETED'" class="action-btn restore-btn"
+                                (click)="restoreUser(u.userid)">
+                                Activate
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <ng-template #noUsers>
+            <p class="text-muted">No users found.</p>
+        </ng-template>
+
+    </div>
+</div>
+
+<app-footer></app-footer>

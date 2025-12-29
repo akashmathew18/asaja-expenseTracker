@@ -1,0 +1,342 @@
+/* =====================
+   RESET & BASE
+===================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #f4f6fb;
+    color: #1f2933;
+    line-height: 1.6;
+}
+
+/* =====================
+   WELCOME SECTION
+===================== */
+
+.welcome-section {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.welcome-box {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.welcome-box h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.welcome-box p {
+    font-size: 1rem;
+    color: #eaeaff;
+    opacity: 0.95;
+}
+
+/* =====================
+   DASHBOARD LAYOUT
+===================== */
+
+.dashboard {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+/* =====================
+   STATS GRID
+===================== */
+
+.stats-grid {
+    display: flex;
+    justify-content: center;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+/* =====================
+   STAT CARD BASE
+===================== */
+
+.stat-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 28px 24px;
+    text-align: center;
+    min-height: 180px;
+
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+}
+
+
+.stat-card h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #6b7280;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.stat-card p {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: #2f3437;
+    margin-bottom: 18px;
+}
+
+
+.stat-card span,
+.stat-card small {
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+
+/* Optional divider look */
+.stat-card::after {
+    content: "";
+    width: 60%;
+    height: 1px;
+    background: #e5e7eb;
+    margin: 16px auto 0;
+}
+
+/* =====================
+   COLOR TWEAKS (OPTIONAL)
+===================== */
+
+.stat-card.income p {
+    color: #15803d;
+}
+
+.stat-card.expense p {
+    color: #b91c1c;
+}
+
+.stat-card.balance p {
+    color: #1d4ed8;
+}
+
+/* =====================
+   RECENT USERS
+===================== */
+
+.recent-users {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.recent-users h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #111827;
+}
+
+/* Table */
+.recent-users table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.recent-users thead {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.recent-users th,
+.recent-users td {
+    padding: 12px;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.recent-users th {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.recent-users tbody tr {
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.recent-users tbody tr:hover {
+    background: #f9fafb;
+}
+
+.recent-users td {
+    color: #374151;
+}
+
+/* Empty State */
+.muted {
+    text-align: center;
+    color: #6b7280;
+    padding: 20px;
+    font-size: 0.95rem;
+}
+
+/* =====================
+   USER VIEW
+===================== */
+
+.user-info {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+.container1 {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+/* =====================
+   USER STATS GRID
+===================== */
+
+.user-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+/* =====================
+   QUICK ACTIONS
+===================== */
+
+.quick-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.quick-actions button {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.25);
+}
+
+.quick-actions button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.35);
+}
+
+.quick-actions button:active {
+    transform: translateY(0);
+}
+
+/* =====================
+   RECENT TRANSACTIONS
+===================== */
+
+.recent-trans {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.recent-trans h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #111827;
+}
+
+.recent-trans table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.recent-trans thead {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.recent-trans th,
+.recent-trans td {
+    padding: 12px;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.recent-trans th {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.recent-trans tbody tr {
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.recent-trans tbody tr:hover {
+    background: #f9fafb;
+}
+
+.recent-trans td {
+    color: #374151;
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+
+@media (max-width: 1200px) {
+    .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .welcome-box h1 {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card p {
+        font-size: 2rem;
+    }
+
+    .container1 {
+        padding: 26px 18px;
+    }
+}
